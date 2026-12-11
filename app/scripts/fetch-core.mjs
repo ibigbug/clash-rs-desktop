@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const RELEASE_API = "https://api.github.com/repos/Watfaq/clash-rs/releases/latest";
+const RELEASE_API = "https://api.github.com/repos/oxi-proxy/clash-rs/releases/latest";
 const windows = process.platform === "win32";
 const target = windows ? "x86_64-pc-windows-msvc" : "x86_64-unknown-linux-musl";
 const ext = windows ? ".exe" : "";

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Choclite is a desktop client for [clash-rs](https://github.com/Watfaq/clash-rs) built around a single switch. Add a subscription, turn it on, and it works. Everything else — routing rules, custom configuration, diagnostics — is one level down for those who need it.
+Choclite is a desktop client for [clash-rs](https://github.com/oxi-proxy/clash-rs) built around a single switch. Add a subscription, turn it on, and it works. Everything else — routing rules, custom configuration, diagnostics — is one level down for those who need it.
 
 Available for **Windows** and **Linux**. On macOS, use the native Choclite app.
 

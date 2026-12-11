@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-Choclite 是基于 [clash-rs](https://github.com/Watfaq/clash-rs) 的桌面客户端，核心只有一个开关：添加订阅，打开开关，就能用。分流规则、自定义配置、网络诊断等功能放在下一层，需要的用户随时可以使用。
+Choclite 是基于 [clash-rs](https://github.com/oxi-proxy/clash-rs) 的桌面客户端，核心只有一个开关：添加订阅，打开开关，就能用。分流规则、自定义配置、网络诊断等功能放在下一层，需要的用户随时可以使用。
 
 支持 **Windows** 和 **Linux**。macOS 请使用原生的 Choclite 应用。
 
