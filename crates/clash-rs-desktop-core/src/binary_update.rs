@@ -21,15 +21,15 @@ pub enum UpdateChannel {
 impl UpdateChannel {
     pub fn release_api_url(self) -> &'static str {
         match self {
-            Self::Stable => "https://api.github.com/repos/Watfaq/clash-rs/releases/latest",
-            Self::Preview => "https://api.github.com/repos/Watfaq/clash-rs/releases/tags/latest",
+            Self::Stable => "https://api.github.com/repos/oxi-proxy/clash-rs/releases/latest",
+            Self::Preview => "https://api.github.com/repos/oxi-proxy/clash-rs/releases/tags/latest",
         }
     }
 
     pub fn release_api_path(self) -> &'static str {
         match self {
-            Self::Stable => "/repos/Watfaq/clash-rs/releases/latest",
-            Self::Preview => "/repos/Watfaq/clash-rs/releases/tags/latest",
+            Self::Stable => "/repos/oxi-proxy/clash-rs/releases/latest",
+            Self::Preview => "/repos/oxi-proxy/clash-rs/releases/tags/latest",
         }
     }
 }
