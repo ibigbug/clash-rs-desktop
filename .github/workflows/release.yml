@@ -1,19 +1,12 @@
-# Builds the Windows installer and Linux packages and publishes them on both
-# this repo (which keeps the release history) and the public distribution
-# repo (a fork of this one, where users download from).
+# Builds the Windows installer and Linux packages and publishes them as
+# releases on this repo.
 #
-# - Push to master: a nightly build. The `nightly` pre-release (and tag) on
-#   both repos always holds the newest master build, under fixed file names.
-#   A newer push cancels a nightly build still in progress.
-# - Push a tag `vX.Y.Z` (must match the app version): the same tag is created
-#   on the distribution repo and the release is published on both repos.
+# - Push to master: a nightly build. The `nightly` pre-release (and tag)
+#   always holds the newest master build, under fixed file names. A newer
+#   push cancels a nightly build still in progress.
+# - Push a tag `vX.Y.Z` (must match the app version): a release.
 # - Run the workflow by hand: a test build of the current commit goes to a
-#   draft release named `test-build` on this repo only (no tag, replaced on
-#   every run).
-#
-# Needs the secret `WATFAQ_RELEASE_PAT`: a fine-grained token for the
-# distribution repo only, with "Contents" and "Workflows" read and write
-# (syncing the fork needs Workflows whenever a workflow file changed).
+#   draft release named `test-build` (no tag, replaced on every run).
 name: Release
 
 on:
@@ -35,7 +28,6 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
-  RELEASE_REPO: Watfaq-legacy/clash-rs-desktop
 
 jobs:
   version:
@@ -46,14 +38,6 @@ jobs:
       build: ${{ steps.version.outputs.build }}
     steps:
       - uses: actions/checkout@v7
-      - name: Check the release token
-        env:
-          RELEASE_TOKEN: ${{ secrets.WATFAQ_RELEASE_PAT }}
-        run: |
-          if [[ -z "$RELEASE_TOKEN" ]]; then
-            echo "::error::Secret WATFAQ_RELEASE_PAT is missing (see the top of this file)"
-            exit 1
-          fi
       - id: version
         name: Decide what to build
         run: |
@@ -159,16 +143,10 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Sync the distribution repo
-        if: needs.version.outputs.kind != 'test'
-        env:
-          GH_TOKEN: ${{ secrets.WATFAQ_RELEASE_PAT }}
-        # Fast-forward the fork so tags and releases can point at this commit.
-        run: gh api -X POST "repos/$RELEASE_REPO/merge-upstream" -f branch=master
       - name: Publish
         env:
-          MAIN_TOKEN: ${{ github.token }}
-          DIST_TOKEN: ${{ secrets.WATFAQ_RELEASE_PAT }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           KIND: ${{ needs.version.outputs.kind }}
           VERSION: ${{ needs.version.outputs.version }}
           BUILD: ${{ needs.version.outputs.build }}
@@ -184,7 +162,7 @@ jobs:
           ls -l dist
 
           # Point a tag at this commit (force: a re-run or the next nightly
-          # moves it). Uses GH_REPO / GH_TOKEN of the current target.
+          # moves it).
           move_tag() {
             local ref="repos/$GH_REPO/git/refs/tags/$1"
             if gh api "$ref" >/dev/null 2>&1; then
@@ -231,10 +209,4 @@ jobs:
             echo "::endgroup::"
           }
 
-          # This repo keeps the full release history, so it survives if the
-          # distribution fork is ever removed; the fork is what users see.
-          # Test builds are for us only and stay here.
-          GH_REPO="$GITHUB_REPOSITORY" GH_TOKEN="$MAIN_TOKEN" publish
-          if [[ "$KIND" != test ]]; then
-            GH_REPO="$RELEASE_REPO" GH_TOKEN="$DIST_TOKEN" publish
-          fi
+          publish
